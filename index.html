@@ -149,24 +149,25 @@ body.focus .round{background:rgba(255,255,255,.6);border-color:rgba(26,26,26,.14
   #cap{max-width:calc(100vw - 2*var(--gut) - 60px);bottom:calc(var(--gut) + 56px)}
   #foot{left:var(--gut)}
   #cta{margin-left:auto}
-  #calls{animation:none}
   #ptitle{max-width:calc(100vw - 2*var(--gut))}
   #ptitle h3{font-size:19px;margin:4px 0}
-  #calls{top:auto;left:var(--gut);right:var(--gut);bottom:calc(var(--gut) + 104px);height:auto;max-height:36vh;overflow:auto;pointer-events:auto}
-  .call{position:static;width:auto;text-align:left!important;flex-direction:row!important;padding:6px 0;border-top:1px solid rgba(26,26,26,.1)}
+  .call{gap:8px;align-items:flex-start;animation-delay:calc(var(--i)*90ms + 300ms)}
+  .call.l{flex-direction:row;text-align:left}
+  .call.r{flex-direction:row-reverse;text-align:right}
   .thumb.b,.thumb.i{width:48px;height:48px}
+  .thumb.b{border-radius:12px}
+  .call b{font-size:13px;line-height:1.22;overflow-wrap:anywhere}
+  .call span{font-size:11px;line-height:1.28;margin-top:2px;overflow-wrap:anywhere}
   #howto{grid-template-columns:1fr;grid-template-rows:24vh 1fr;gap:6px;padding:86px 16px 118px;overflow:auto}
   .hs b{font-size:12px}
   .hs small{font-size:11px}
   .call b{font-size:14.5px}
   .call span{font-size:12.5px;margin-top:1px}
-  #studio svg.lines{display:none}
   #steps{left:var(--gut);right:var(--gut);transform:none;bottom:calc(var(--gut) + 50px);justify-content:space-between;gap:0}
   #steps button{padding:0 2px;font-size:13.5px;flex:1}
   #steps .lg{display:none}
   #steps .sm{display:inline}
   #steps button::after,#steps i{left:2px;right:2px}
-  .call{animation-delay:calc(var(--i)*60ms)}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}#floater{animation:none}}
 </style>
@@ -408,11 +409,24 @@ function howOf(p) {
 }
 const itemsOf = (p, i) => i === 0 ? p.benefits : i === 1 ? p.ingredients : howOf(p);
 
+// Утасны хуудас: гарчгийн доороос алхмын цэсний дээш хүртэлх хэсэг
+function mobileZone() {
+  const a = $('#ptitle'), gut = Math.max(16, Math.min(40, W * .026));
+  return { top: a.offsetTop + a.offsetHeight + 8, bottom: H - gut - 94 - 8, rowH: 96, gut };
+}
+
 function placeHero(p) {
   const m = p.hm, bw = m.r - m.l, bh = m.b - m.t, ratio = 1792 / 2240;
-  const hh = Math.min((narrow ? .36 : .72) * H / bh, (narrow ? .7 : .3) * W / (bw * ratio));
+  let availH = .72 * H, availW = .3 * W, cy = H * .47;
+  if (narrow) {
+    const z = mobileZone();
+    availH = Math.max(120, z.bottom - z.rowH - z.top - z.rowH - 14);
+    availW = W * .56;
+    cy = (z.top + z.bottom) / 2;
+  }
+  const hh = Math.min(availH / bh, availW / (bw * ratio));
   const hw = hh * ratio;
-  const cx = W / 2, cy = narrow ? H * .34 : H * .47;
+  const cx = W / 2;
   hero.style.width = hw + 'px'; hero.style.height = hh + 'px';
   const tf = 'translate(' + (cx - hw * (m.l + m.r) / 2).toFixed(1) + 'px,' + (cy - hh * (m.t + m.b) / 2).toFixed(1) + 'px)';
   hero.style.setProperty('--tf', tf);
@@ -443,13 +457,45 @@ function drawHow(p) {
   $('#howto').innerHTML = box + '<div class="how-m"><h4>Хэрэглэх заавар</h4>' + body + '</div>';
 }
 
+// Утас: дөрвөн буланд зураг + бичвэр, шугам нь савруу орж ард нь гарна
+const MOBILE_SLOTS = { 1: [[1, 0]], 2: [[1, 0], [-1, 1]], 3: [[-1, 0], [1, 0], [1, 1]], 4: [[-1, 0], [1, 0], [-1, 1], [1, 1]] };
+function drawCallsMobile(items) {
+  const z = mobileZone(), { cx, cy, hw, hh } = PR;
+  const list = items.slice(0, 4), slots = MOBILE_SLOTS[list.length];
+  const colW = Math.min(300, (W - z.gut * 2 - 12) / 2);
+  $('#calls').innerHTML = list.map((c, i) => {
+    const [s, row] = slots[i];
+    const left = s < 0 ? z.gut : W - z.gut - colW;
+    const pos = row ? 'bottom:' + (H - z.bottom) + 'px' : 'top:' + z.top + 'px';
+    return '<div class="call ' + (s > 0 ? 'r' : 'l') + '" style="--i:' + i + ';--w:' + colW + 'px;left:' + left + 'px;' + pos + '">' + thumbOf(c) + '<div class="tx"><b>' + esc(c.t) + '</b><span>' + esc(c.d) + '</span></div></div>';
+  }).join('');
+  let backSvg = '', frontSvg = '';
+  [...$('#calls').children].forEach((el, i) => {
+    const [s, row] = slots[i], th = el.querySelector('.thumb');
+    const tl = el.offsetLeft + th.offsetLeft, tt = el.offsetTop + th.offsetTop;
+    const dx = tl + th.offsetWidth / 2;
+    const v = row ? -1 : 1;                       // +1: дээрээс доош, -1: доороос дээш
+    const dy = row ? tt - 9 : tt + th.offsetHeight + 9;
+    const gy = cy - v * hh * (i % 2 ? .28 : .46);
+    const gx = cx + s * hw * .62;
+    const end = { x: Math.max(6, Math.min(W - 6, cx - s * (hw + 12))), y: gy + v * 12 };
+    const out = 'M' + dx + ' ' + dy + 'C' + (dx - s * 2) + ' ' + (dy + v * 42) + ' ' + (gx + s * 40) + ' ' + (gy - v * 30) + ' ' + gx + ' ' + gy;
+    const across = 'M' + gx + ' ' + gy + 'C' + (gx - s * hw * .55) + ' ' + (gy + v * 22) + ' ' + (cx - s * hw * .85) + ' ' + (gy + v * 20) + ' ' + end.x + ' ' + end.y;
+    backSvg += '<path class="ln" pathLength="1" style="--i:' + i + '" d="' + out + '"/>';
+    const seg = '<path class="ln' + (i % 2 ? '' : ' front') + '" pathLength="1" style="--i:' + (i + 3) + '" d="' + across + '"/>';
+    if (i % 2) backSvg += seg; else frontSvg += seg;
+    backSvg += '<circle class="dot" style="--i:' + i + '" cx="' + dx + '" cy="' + dy + '" r="4"/>';
+  });
+  $('#back').innerHTML = backSvg; $('#front').innerHTML = frontSvg;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.querySelectorAll('#studio .ln,#studio .dot').forEach(e => e.classList.add('on'));
+  }));
+}
+
 function drawCalls(items) {
   const calls = $('#calls'), back = $('#back'), front = $('#front');
   back.innerHTML = front.innerHTML = '';
-  if (narrow) {
-    calls.innerHTML = items.map((c, i) => '<div class="call" style="--i:' + i + '">' + thumbOf(c) + '<div class="tx"><b>' + esc(c.t) + '</b><span>' + esc(c.d) + '</span></div></div>').join('');
-    return;
-  }
+  if (narrow) { drawCallsMobile(items); return; }
   const slots = SLOTS[Math.min(items.length, 5)], { cx, cy, hw } = PR;
   const gap = clamp(W * .055, 44, 100), gut = Math.max(16, Math.min(40, W * .026));
   const w = Math.min(350, cx - hw - gap - gut - 18);
