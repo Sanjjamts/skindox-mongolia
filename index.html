@@ -32,6 +32,15 @@ nav{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:16px;transition:opacity 
 nav button{padding:4px 0;font-size:14px;color:var(--mute);border-bottom:1.5px solid transparent;transition:color .25s,border-color .25s}
 nav button:hover{color:var(--ink)}
 nav button[aria-pressed=true]{color:var(--ink);border-color:var(--ink);font-weight:550}
+
+/* Crown Awards 2026 — арга хэмжээний бүртгэлийн холбоос */
+.crown{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:9px 15px 9px 13px;border-radius:999px;background:linear-gradient(135deg,#15110d,#2a241c);color:#f2e3c0;font-size:13px;font-weight:550;letter-spacing:-.01em;text-decoration:none;pointer-events:auto;box-shadow:0 6px 18px rgba(26,26,26,.16);transition:transform .35s var(--ease),box-shadow .25s,filter .25s}
+.crown:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(26,26,26,.22);filter:brightness(1.12)}
+.crown:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.crown svg{flex:none;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.crown .cr{width:16px;height:16px;stroke:#d9b571}
+.crown .ar{width:13px;height:13px;stroke:currentColor;opacity:.7}
+.crown em{font-style:normal;font-weight:400;color:rgba(242,227,192,.62)}
 body.focus header{opacity:0;pointer-events:none}
 body.focus #line{opacity:0}
 body.focus #tabs button,body.focus #line button{pointer-events:none!important}
@@ -146,6 +155,8 @@ body.focus .round{background:rgba(255,255,255,.6);border-color:rgba(26,26,26,.14
 /* Утас, босоо дэлгэц */
 @media (max-width:760px),(max-aspect-ratio:1/1){
   #line{display:none}
+  .crown{margin-top:12px;padding:8px 13px 8px 11px;font-size:12.5px;gap:7px}
+  .crown em{display:none}
   #cap{max-width:calc(100vw - 2*var(--gut) - 60px);bottom:calc(var(--gut) + 56px)}
   #foot{left:var(--gut)}
   #cta{margin-left:auto}
@@ -190,6 +201,11 @@ body.focus .round{background:rgba(255,255,255,.6);border-color:rgba(26,26,26,.14
     <h1>Design Your Skin+</h1>
     <p class="sub" id="sub"></p>
     <nav id="tabs" aria-label="Брэнд"></nav>
+    <a class="crown" href="https://burtgel.cosdox.mn/crown.html" target="_blank" rel="noopener noreferrer">
+      <svg class="cr" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18.5h17M4.2 7.4l4.4 3.1L12 4.5l3.4 6 4.4-3.1-1.5 9.1H5.7z"/></svg>
+      <span>Crown Awards 2026</span><em>Бүртгүүлэх</em>
+      <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
   </header>
   <aside id="line" aria-live="polite"></aside>
   <div id="cap"></div>
@@ -616,7 +632,7 @@ $('#next').addEventListener('click', () => step(1));
 // Чирэх
 let drifting = false, dragging = false, moved = false, sx = 0, st = 0, lx = 0, lt = 0, flick = 0;
 addEventListener('pointerdown', e => {
-  if (e.target.closest('#ui button') || e.target.closest('#intro')) return;
+  if (e.target.closest('#ui button, #ui a') || e.target.closest('#intro')) return;
   dragging = true; moved = false; sx = lx = e.clientX; st = worldAt(target); lt = e.timeStamp; flick = 0;
   snapAt = 0;
 });
