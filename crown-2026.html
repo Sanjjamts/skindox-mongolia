@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crown Awards 2026 — Зургийн цомог | Skindox Mongolia</title>
+<meta name="description" content="SKINDOX Crown Awards 2026 цол гардуулах ёслолын зургууд. 1308 зураг — үнэгүй татаж авна.">
+<meta property="og:title" content="Crown Awards 2026 — Зургийн цомог">
+<meta property="og:description" content="Цол гардуулах ёслолын 1308 зураг. Үнэгүй татаж авна.">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-0:#050c1e;--navy-1:#0a1733;--navy-2:#102449;
+  --gold-1:#f2e3c0;--gold-2:#d9b571;--gold-3:#b8903f;
+  --cream:#f4ece0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy-0);color:#fff;font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
+
+.top-bar{background:#06101f;padding:12px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+         border-bottom:1px solid rgba(217,181,113,.16)}
+.top-bar a{color:rgba(255,255,255,.6);text-decoration:none;font-size:13px}
+.top-bar a:hover{color:var(--gold-1)}
+.top-bar span{color:rgba(255,255,255,.28);font-size:13px}
+
+.hero{background:
+   radial-gradient(900px 420px at 50% -10%, rgba(217,181,113,.17), transparent 70%),
+   linear-gradient(140deg,#0a1733 0%,#102449 100%);
+  padding:62px 24px 54px;text-align:center;border-bottom:1px solid rgba(217,181,113,.2)}
+.hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2);margin-bottom:14px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,6vw,54px);font-weight:500;color:var(--gold-1);line-height:1.08;margin-bottom:14px}
+.hero p{font-size:14.5px;color:rgba(255,255,255,.58);max-width:540px;margin:0 auto;line-height:1.75}
+.hero .meta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.hero .meta span{font-size:12px;letter-spacing:.1em;padding:8px 16px;border-radius:999px;
+  border:1px solid rgba(217,181,113,.34);color:var(--gold-1)}
+
+.bar{position:sticky;top:0;z-index:40;background:rgba(5,12,30,.93);backdrop-filter:blur(12px);
+     border-bottom:1px solid rgba(217,181,113,.17);padding:12px 24px;
+     display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar .n{font-size:13px;color:rgba(255,255,255,.55)}
+.bar .n b{color:var(--gold-1);font-weight:600}
+.bar .acts{display:flex;gap:9px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:2px;border:none;cursor:pointer;
+  font-family:inherit;font-size:11.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;
+  transition:filter .18s,background .18s}
+.btn-gold{color:#231a08;background:linear-gradient(135deg,var(--gold-1),var(--gold-2) 52%,var(--gold-3))}
+.btn-gold:hover{filter:brightness(1.07)}
+.btn-ghost{color:rgba(255,255,255,.8);border:1px solid rgba(217,181,113,.4);background:transparent}
+.btn-ghost:hover{background:rgba(217,181,113,.12);color:var(--gold-1)}
+
+main{max-width:1500px;margin:0 auto;padding:22px 16px 80px}
+#grid{display:grid;gap:7px;grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
+#grid a{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;border-radius:2px;
+  background:rgba(255,255,255,.045);cursor:pointer}
+#grid img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .35s,transform .45s}
+#grid img.in{opacity:1}
+#grid a:hover img{transform:scale(1.055)}
+#grid a::after{content:attr(data-i);position:absolute;left:0;bottom:0;padding:3px 7px;font-size:10px;
+  letter-spacing:.07em;color:rgba(255,255,255,.75);background:rgba(5,12,30,.6);opacity:0;transition:opacity .2s}
+#grid a:hover::after{opacity:1}
+#sentinel{height:1px}
+#more{text-align:center;padding:26px 0;color:rgba(255,255,255,.4);font-size:13px}
+
+/* Lightbox */
+#lb{position:fixed;inset:0;z-index:100;background:rgba(3,8,20,.97);display:none;
+    flex-direction:column;align-items:center;justify-content:center}
+#lb.on{display:flex}
+#lb .stage{flex:1;width:100%;display:flex;align-items:center;justify-content:center;padding:54px 62px 8px;min-height:0}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;display:block;border-radius:2px}
+#lb .foot{padding:12px 20px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+#lb .cap{font-size:12.5px;color:rgba(255,255,255,.5);letter-spacing:.08em}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:78px;border:none;cursor:pointer;
+  background:rgba(255,255,255,.07);color:#fff;font-size:22px;border-radius:2px}
+#lb .nav:hover{background:rgba(217,181,113,.26)}
+#lb .nav.prev{left:10px}  #lb .nav.next{right:10px}
+#lb .x{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;font-size:15px}
+#lb .x:hover{background:rgba(217,181,113,.24)}
+#lb .spin{position:absolute;font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.4);text-transform:uppercase}
+
+.note{max-width:760px;margin:40px auto 0;padding:20px 22px;border:1px solid rgba(217,181,113,.2);
+  background:rgba(16,36,73,.4);border-radius:2px;font-size:13px;line-height:1.8;color:rgba(255,255,255,.58)}
+.note b{color:var(--gold-1);font-weight:600}
+footer{text-align:center;padding:34px 24px 44px;color:rgba(255,255,255,.3);font-size:12.5px;
+  border-top:1px solid rgba(255,255,255,.07)}
+@media (max-width:640px){
+  #grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:5px}
+  #lb .stage{padding:48px 10px 6px}
+  #lb .nav{width:38px;height:62px}
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="index.html">← Нүүр хуудас</a>
+  <span>·</span>
+  <a href="products.html">Бүтээгдэхүүн</a>
+</div>
+
+<section class="hero">
+  <div class="hero-eyebrow">Skindox Mongolia</div>
+  <h1>Crown Awards 2026<br>Цол гардуулах ёслол</h1>
+  <p>Тэр үдшийн бүх мөчийг энд цуглууллаа. Зургаа чөлөөтэй татаж, нийгмийн сүлжээндээ хуваалцаарай.</p>
+  <div class="meta">
+    <span>2026.12.13</span>
+    <span id="hero-n">— зураг</span>
+    <span>Үнэгүй татах</span>
+  </div>
+</section>
+
+<div class="bar">
+  <div class="n"><b id="shown">0</b> / <span id="total">0</span> зураг харагдаж байна</div>
+  <div class="acts">
+    <a class="btn btn-ghost" id="all-link" href="#" target="_blank" rel="noopener">Бүх зургийн архив ↗</a>
+    <button class="btn btn-gold" onclick="document.getElementById('grid').lastElementChild?.scrollIntoView({block:'center'})">Төгсгөл рүү ↓</button>
+  </div>
+</div>
+
+<main>
+  <div id="grid"></div>
+  <div id="sentinel"></div>
+  <div id="more">Ачааллаж байна…</div>
+
+  <div class="note">
+    <b>Яаж татах вэ?</b> Зураг дээр дарвал томоор нээгдэнэ — доорх <b>Татах</b> товчийг дарна.
+    Утсан дээр зургийг удаан дарж «Зураг хадгалах» гэж сонгож болно.<br><br>
+    <b>Хэмжээ.</b> Татагдах зураг нь 2048 пиксел — нийгмийн сүлжээ, цомог хэвлэхэд бүрэн хангалттай.
+    Эх хэмжээний файл (53 мегапиксел) хэрэгтэй бол бидэнтэй холбогдоно уу.
+  </div>
+</main>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Зураг">
+  <button class="x" aria-label="Хаах">✕</button>
+  <button class="nav prev" aria-label="Өмнөх">‹</button>
+  <button class="nav next" aria-label="Дараах">›</button>
+  <div class="stage"><span class="spin">Ачааллаж байна…</span><img alt=""></div>
+  <div class="foot">
+    <span class="cap"></span>
+    <a class="btn btn-gold dl" href="#" download>⬇ Татах</a>
+    <button class="btn btn-ghost share">Холбоос хуулах</button>
+  </div>
+</div>
+
+<footer>SKINDOX Mongolia · Crown Awards 2026 · <a href="index.html" style="color:rgba(217,181,113,.75)">cosdox.mn</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  var THUMB = "crown-2026/thumb/";
+  var MANIFEST = "crown-2026/photos.json";
+  var PAGE = 120;                 // нэг удаад нэмэх зургийн тоо
+
+  var P = [], LARGE = "", RELEASE = "", shown = 0;
+  var grid = document.getElementById("grid"),
+      more = document.getElementById("more"),
+      sentinel = document.getElementById("sentinel");
+
+  // Зураг бодитоор ирэхэд л харуулна — хагас ачаалсан зураг анивчихгүй
+  var fade = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var img = e.target;
+      fade.unobserve(img);
+      if (img.complete) img.classList.add("in");
+      else img.addEventListener("load", function () { img.classList.add("in"); }, { once: true });
+    });
+  }, { rootMargin: "400px" });
+
+  function add(n) {
+    var frag = document.createDocumentFragment();
+    var end = Math.min(shown + n, P.length);
+    for (var i = shown; i < end; i++) {
+      var a = document.createElement("a");
+      a.href = "#p=" + P[i].id;
+      a.dataset.i = (i + 1);
+      a.dataset.idx = i;
+      var img = document.createElement("img");
+      img.loading = "lazy"; img.decoding = "async";
+      img.src = THUMB + P[i].id + ".jpg";
+      img.alt = "Crown Awards 2026 — зураг " + (i + 1);
+      a.appendChild(img); frag.appendChild(a); fade.observe(img);
+    }
+    grid.appendChild(frag);
+    shown = end;
+    document.getElementById("shown").textContent = shown.toLocaleString();
+    more.textContent = shown >= P.length ? "Бүх " + P.length.toLocaleString() + " зураг ачаалагдлаа." : "Ачааллаж байна…";
+  }
+
+  new IntersectionObserver(function (es) {
+    if (es[0].isIntersecting && P.length && shown < P.length) add(PAGE);
+  }, { rootMargin: "900px" }).observe(sentinel);
+
+  /* ─── Том зураг ─── */
+  var lb = document.getElementById("lb"),
+      lbImg = lb.querySelector("img"),
+      spin = lb.querySelector(".spin"),
+      cap = lb.querySelector(".cap"),
+      dl = lb.querySelector(".dl"),
+      cur = -1, pushed = false;
+
+  function srcOf(i) { return LARGE + P[i].id + ".jpg"; }
+
+  function idx(id) { for (var k = 0; k < P.length; k++) if (P[k].id === id) return k; return -1; }
+  function ensure(i) { while (shown <= i && shown < P.length) add(PAGE); }
+
+  // mode: "push" (шинээр нээх) | "replace" (хөрш рүү шилжих) | "none" (хаягаас уншсан)
+  function open(i, mode) {
+    if (i < 0 || i >= P.length) return;
+    cur = i;
+    spin.style.display = "block";
+    lbImg.style.visibility = "hidden";
+    lbImg.src = srcOf(i);
+    lbImg.onload = function () { spin.style.display = "none"; lbImg.style.visibility = "visible"; };
+    lbImg.onerror = function () { spin.textContent = "Зураг ачаалагдсангүй."; };
+    cap.textContent = (i + 1) + " / " + P.length + " · " + P[i].id;
+    dl.href = srcOf(i);
+    dl.setAttribute("download", "crown-2026-" + P[i].id + ".jpg");
+    lb.classList.add("on");
+    document.body.style.overflow = "hidden";
+    var h = "#p=" + P[i].id;
+    if (mode === "push") { history.pushState(null, "", h); pushed = true; }
+    else if (mode === "replace" && location.hash !== h) history.replaceState(null, "", h);
+    [i - 1, i + 1].forEach(function (j) {        // хөршүүдийг урьдчилж татна
+      if (j >= 0 && j < P.length) { var p = new Image(); p.src = srcOf(j); }
+    });
+  }
+  function closeUI() {
+    lb.classList.remove("on");
+    lbImg.removeAttribute("src");
+    lbImg.onload = lbImg.onerror = null;
+    document.body.style.overflow = "";
+    cur = -1;
+  }
+  function close() {
+    if (pushed) { pushed = false; history.back(); }   // popstate нь closeUI-г дуудна
+    else {
+      closeUI();
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    }
+  }
+  function step(d) { var n = cur + d; if (n >= 0 && n < P.length) open(n, "replace"); }
+
+  // Хаяг гаднаас өөрчлөгдвөл (буцах товч, бусдын илгээсэн холбоос) дагана
+  window.addEventListener("popstate", function () {
+    pushed = false;
+    var m = /^#p=(.+)$/.exec(location.hash);
+    if (!m) return closeUI();
+    var i = idx(decodeURIComponent(m[1]));
+    if (i < 0) return closeUI();
+    ensure(i); open(i, "none");
+  });
+  window.addEventListener("hashchange", function () {
+    var m = /^#p=(.+)$/.exec(location.hash);
+    if (!m) return closeUI();
+    var i = idx(decodeURIComponent(m[1]));
+    if (i >= 0 && i !== cur) { ensure(i); open(i, "none"); }
+  });
+
+  grid.addEventListener("click", function (e) {
+    var a = e.target.closest("a"); if (!a) return;
+    e.preventDefault(); open(+a.dataset.idx, "push");
+  });
+  lb.querySelector(".x").onclick = close;
+  lb.querySelector(".prev").onclick = function () { step(-1); };
+  lb.querySelector(".next").onclick = function () { step(1); };
+  lb.addEventListener("click", function (e) { if (e.target === lb || e.target.classList.contains("stage")) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (!lb.classList.contains("on")) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") step(-1);
+    else if (e.key === "ArrowRight") step(1);
+  });
+  lb.querySelector(".share").onclick = function () {
+    var u = location.origin + location.pathname + "#p=" + P[cur].id;
+    var b = this;
+    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject())
+      .then(function () { b.textContent = "Хуулагдлаа ✓"; }, function () { b.textContent = u; })
+      .then(function () { setTimeout(function () { b.textContent = "Холбоос хуулах"; }, 1800); });
+  };
+  // Хуруугаар шудрах
+  var x0 = null;
+  lb.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", function (e) {
+    if (x0 === null) return;
+    var d = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(d) > 55) step(d < 0 ? 1 : -1);
+  }, { passive: true });
+
+  /* ─── Эхлэл ─── */
+  fetch(MANIFEST).then(function (r) {
+    if (!r.ok) throw new Error("manifest " + r.status);
+    return r.json();
+  }).then(function (m) {
+    P = m.photos || [];
+    // largeBase байвал түүнийг, үгүй бол GitHub Release-ийн хаягийг ашиглана
+    LARGE = m.largeBase || ("https://github.com/" + m.repo + "/releases/download/" + m.tag + "/");
+    RELEASE = "https://github.com/" + m.repo + "/releases/tag/" + m.tag;
+    document.getElementById("total").textContent = P.length.toLocaleString();
+    document.getElementById("hero-n").textContent = P.length.toLocaleString() + " зураг";
+    document.getElementById("all-link").href = RELEASE;
+    add(PAGE);
+    var h = /^#p=(.+)$/.exec(location.hash);
+    if (h) {
+      var i = idx(decodeURIComponent(h[1]));
+      if (i >= 0) { ensure(i); open(i, "none"); }
+    }
+  }).catch(function (err) {
+    more.innerHTML = '<span style="color:#ffb8c0">Зургийн жагсаалт ачаалагдсангүй. Хуудсыг дахин ачаална уу.</span>';
+    console.error(err);
+  });
+})();
+</script>
+</body>
+</html>
