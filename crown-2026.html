@@ -153,7 +153,7 @@ footer{text-align:center;padding:34px 24px 44px;color:rgba(255,255,255,.3);font-
   var MANIFEST = "crown-2026/photos.json";
   var PAGE = 120;                 // нэг удаад нэмэх зургийн тоо
 
-  var P = [], LARGE = "", RELEASE = "", shown = 0;
+  var P = [], BASES = [], RELEASE = "", shown = 0;
   var grid = document.getElementById("grid"),
       more = document.getElementById("more"),
       sentinel = document.getElementById("sentinel");
@@ -201,7 +201,7 @@ footer{text-align:center;padding:34px 24px 44px;color:rgba(255,255,255,.3);font-
       dl = lb.querySelector(".dl"),
       cur = -1, pushed = false;
 
-  function srcOf(i) { return LARGE + P[i].id + ".jpg"; }
+  function srcOf(i) { return BASES[P[i].r || 0] + P[i].id + ".jpg"; }
 
   function idx(id) { for (var k = 0; k < P.length; k++) if (P[k].id === id) return k; return -1; }
   function ensure(i) { while (shown <= i && shown < P.length) add(PAGE); }
@@ -295,9 +295,12 @@ footer{text-align:center;padding:34px 24px 44px;color:rgba(255,255,255,.3);font-
     return r.json();
   }).then(function (m) {
     P = m.photos || [];
-    // largeBase байвал түүнийг, үгүй бол GitHub Release-ийн хаягийг ашиглана
-    LARGE = m.largeBase || ("https://github.com/" + m.repo + "/releases/download/" + m.tag + "/");
-    RELEASE = "https://github.com/" + m.repo + "/releases/tag/" + m.tag;
+    // 1 Release = дээд тал нь 1000 файл тул зургууд хэд хэдэн Release дээр хуваагдана
+    var tags = m.tags || [m.tag];
+    BASES = tags.map(function (t) {
+      return m.largeBase || ("https://github.com/" + m.repo + "/releases/download/" + t + "/");
+    });
+    RELEASE = "https://github.com/" + m.repo + "/releases/tag/" + tags[0];
     document.getElementById("total").textContent = P.length.toLocaleString();
     document.getElementById("hero-n").textContent = P.length.toLocaleString() + " зураг";
     document.getElementById("all-link").href = RELEASE;
